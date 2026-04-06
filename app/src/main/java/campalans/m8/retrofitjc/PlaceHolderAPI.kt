@@ -4,16 +4,15 @@ import retrofit2.http.*
 
 interface PlaceHolderAPI {
 
-        @GET("posts")
-        suspend fun getPosts(): List<Post>
+    @GET("comments")
+    suspend fun getComments(): List<Comment>
 
-        @GET("posts/{id}")
-        suspend fun getPost(@Path("id") id: Int): Post
+    @GET("comments/{id}")
+    suspend fun getComment(@Path("id") id: Int): Comment
 
-        @POST("posts")
-        suspend fun createPost(@Body post: Post): Post
+    @POST("comments")
+    suspend fun createComment(@Body comment: Comment): Comment
 
-        @DELETE("posts/{id}")
-        suspend fun deletePost(@Path("id") id: Int): Response<Unit>
-
+    @DELETE("comments/{id}")
+    suspend fun deleteComment(@Path("id") id: Int)
 }

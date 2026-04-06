@@ -23,27 +23,26 @@ class MainActivity : ComponentActivity() {
         setContent {
             RetrofitJCTheme {
 
-                var posts by remember { mutableStateOf(listOf<Post>()) }
+                var comments by remember { mutableStateOf(listOf<Comment>()) }
 
-                // ✅ SOLO se ejecuta una vez (IMPORTANTE)
                 LaunchedEffect(Unit) {
-                    getPosts { result ->
-                        posts = result
+                    getComments { result ->
+                        comments = result
                     }
                 }
 
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     MainView(
-                        Modifier.padding(innerPadding),
-                        posts = posts,
-                        onDelete = { post ->
-                            deletePost(post)
+                        modifier = Modifier.padding(innerPadding),
+                        comments = comments,
+                        onDelete = { comment ->
+                            deleteComment(comment)
                         },
                         onCreate = {
-                            createPost()
+                            createComment()
                         },
                         onGetOne = {
-                            getOnePost()
+                            getOneComment()
                         }
                     )
                 }
@@ -51,62 +50,41 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // 🔥 GET ALL
-    private fun getPosts(onResult: (List<Post>) -> Unit) {
+
+    private fun getComments(onResult: (List<Comment>) -> Unit) {
         lifecycleScope.launch {
-            try {
-                val result = RetroFitInstance.api.getPosts().take(10) // ✅ corregido
-                onResult(result)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
+            val result = RetroFitInstance.api.getComments().take(10)
+            onResult(result)
         }
     }
 
-    // 🔍 GET ONE
-    private fun getOnePost() {
+    private fun getOneComment() {
         lifecycleScope.launch {
-            try {
-                val post = RetroFitInstance.api.getPost(1) // ✅ corregido
-                Toast.makeText(this@MainActivity, "GET OK: ${post.title}", Toast.LENGTH_SHORT).show()
-            } catch (e: Exception) {
-                Toast.makeText(this@MainActivity, "Error GET", Toast.LENGTH_SHORT).show()
-            }
+            val comment = RetroFitInstance.api.getComment(1)
+            Toast.makeText(this@MainActivity, comment.body, Toast.LENGTH_SHORT).show()
         }
     }
 
-    // ➕ CREATE
-    private fun createPost() {
+    private fun createComment() {
         lifecycleScope.launch {
-            try {
-                val newPost = Post(
-                    userId = 1,
-                    id = null,
-                    title = "Evento Android 🚀",
-                    body = "Creado desde la app correctamente"
-                )
+            val newComment = Comment(
+                postId = 1,
+                id = 0,
+                name = "Nuevo comentario",
+                email = "test@test.com",
+                body ="creat loremipsum post"
+            )
 
-                RetroFitInstance.api.createPost(newPost) // ✅ corregido
+            RetroFitInstance.api.createComment(newComment)
 
-                Toast.makeText(this@MainActivity, "Creado correctamente", Toast.LENGTH_SHORT).show()
-
-            } catch (e: Exception) {
-                Toast.makeText(this@MainActivity, "Error al crear", Toast.LENGTH_SHORT).show()
-            }
+            Toast.makeText(this@MainActivity, "Creado", Toast.LENGTH_SHORT).show()
         }
     }
 
-    // ❌ DELETE
-    private fun deletePost(post: Post) {
+    private fun deleteComment(comment: Comment) {
         lifecycleScope.launch {
-            try {
-                RetroFitInstance.api.deletePost(post.id ?: 0) // ✅ corregido
-
-                Toast.makeText(this@MainActivity, "Eliminado", Toast.LENGTH_SHORT).show()
-
-            } catch (e: Exception) {
-                Toast.makeText(this@MainActivity, "Error al eliminar", Toast.LENGTH_SHORT).show()
-            }
+            RetroFitInstance.api.deleteComment(comment.id)
+            Toast.makeText(this@MainActivity, "Eliminado", Toast.LENGTH_SHORT).show()
         }
     }
 }
