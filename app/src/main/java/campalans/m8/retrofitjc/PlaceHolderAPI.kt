@@ -4,7 +4,7 @@ import retrofit2.http.*
 
 interface PlaceHolderAPI {
 
-<<<<<<< HEAD
+
     @GET("comments")
     suspend fun getComments(): List<Comment>
 
@@ -16,7 +16,7 @@ interface PlaceHolderAPI {
 
     @DELETE("comments/{id}")
     suspend fun deleteComment(@Path("id") id: Int)
-=======
+
         @GET("posts")
         suspend fun getPosts(): List<Post>
 
@@ -29,5 +29,4 @@ interface PlaceHolderAPI {
         @DELETE("posts/{id}")
         suspend fun deletePost(@Path("id") id: Int): Response<Unit>
 
->>>>>>> 5303cb4463bc4accf785036ea4fa566d217694b3
 }
